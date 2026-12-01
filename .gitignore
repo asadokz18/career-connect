@@ -1,0 +1,6 @@
+# ================================
+# CareerConnect Root .gitignore
+# ================================
+
+# Ignore root README file so it is not pushed to GitHub
+README.md
