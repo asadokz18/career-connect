@@ -107,12 +107,13 @@ export const login = async (req, res) => {
       });
     }
 
-    const cleanIdentifier = identifier.trim().replace(/[\s-]/g, '');
+    const rawIdentifier = identifier.trim().replace(/^[`"']+|[`"']+$/g, '');
+    const cleanIdentifier = rawIdentifier.replace(/[\s-`]/g, '');
 
     // Search by phone or email
     let user = await UserModel.findOne({ phone: cleanIdentifier });
-    if (!user && identifier.includes('@')) {
-      user = await UserModel.findOne({ email: identifier.trim().toLowerCase() });
+    if (!user && rawIdentifier.includes('@')) {
+      user = await UserModel.findOne({ email: rawIdentifier.toLowerCase() });
     }
 
     if (!user) {

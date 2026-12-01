@@ -31,7 +31,8 @@ const Login = () => {
     setError("");
     setLoading(true);
 
-    const res = await login(identifier, password);
+    const cleanedIdentifier = identifier.trim().replace(/[`"']/g, "");
+    const res = await login(cleanedIdentifier, password);
     setLoading(false);
 
     if (res.success) {
