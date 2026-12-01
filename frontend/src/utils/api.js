@@ -1,12 +1,6 @@
-const isLocalhost =
-  typeof window !== 'undefined' &&
-  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-
-// Use VITE_API_URL when defined; otherwise keep relative /api proxy on localhost and live backend on Vercel
-export const API_BASE_URL = (
-  import.meta.env.VITE_API_URL ||
-  (isLocalhost ? '' : 'https://career-connect-zeta-one.vercel.app')
-).replace(/\/$/, '');
+// Use the site's own origin by default so Vite's local proxy and Vercel's
+// /api and /uploads rewrites both handle requests without cross-origin fetches.
+export const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 
 export const apiUrl = (path = '') => {
   if (!path) return API_BASE_URL;
