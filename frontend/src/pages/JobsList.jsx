@@ -15,6 +15,7 @@ import {
   ChevronDown
 } from 'lucide-react';
 import JobCard from '../components/JobCard';
+import { apiUrl } from '../utils/api';
 
 const JobsList = () => {
   const { t, i18n } = useTranslation();
@@ -51,7 +52,7 @@ const JobsList = () => {
       if (noCvRequired) query.append('noCvRequired', 'true');
       if (sort) query.append('sort', sort);
 
-      const res = await fetch(`/api/jobs?${query.toString()}`);
+      const res = await fetch(apiUrl(`/api/jobs?${query.toString()}`));
       const data = await res.json();
       if (data.success) {
         setJobs(data.jobs);

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { apiUrl } from '../utils/api';
 import { X, AlertTriangle, CheckCircle, ShieldAlert } from 'lucide-react';
 
 const ReportModal = ({ job, onClose }) => {
@@ -28,7 +29,7 @@ const ReportModal = ({ job, onClose }) => {
     setError('');
 
     try {
-      const res = await fetch(`/api/jobs/${job._id}/report`, {
+      const res = await fetch(apiUrl(`/api/jobs/${job._id}/report`), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
+import { apiUrl } from '../utils/api';
 import {
   User,
   Phone,
@@ -38,7 +39,7 @@ const SeekerDashboard = () => {
   useEffect(() => {
     const fetchApplications = async () => {
       try {
-        const res = await fetch('/api/applications/my', {
+        const res = await fetch(apiUrl('/api/applications/my'), {
           headers: {
             Authorization: `Bearer ${token}`
           }
@@ -65,7 +66,7 @@ const SeekerDashboard = () => {
     setSaveSuccess(false);
 
     try {
-      const res = await fetch('/api/auth/profile', {
+      const res = await fetch(apiUrl('/api/auth/profile'), {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

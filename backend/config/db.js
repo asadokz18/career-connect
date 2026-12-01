@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -11,9 +12,26 @@ export let isUsingMockDb = false;
 // Robust file-based persistent database fallback when MongoDB is not running locally
 class FileDatabase {
   constructor() {
-    this.dir = path.join(__dirname, '../data');
+    const bundledDir = path.join(__dirname, '../data');
+    // On Vercel serverless, the deployment filesystem is read-only except /tmp
+    this.dir = process.env.VERCEL
+      ? path.join(os.tmpdir(), 'careerconnect-data')
+      : bundledDir;
+
     if (!fs.existsSync(this.dir)) {
       fs.mkdirSync(this.dir, { recursive: true });
+    }
+
+    // Seed /tmp with bundled JSON files on Vercel cold start if not yet copied
+    if (process.env.VERCEL && fs.existsSync(bundledDir)) {
+      for (const file of fs.readdirSync(bundledDir)) {
+        if (file.endsWith('.json')) {
+          const target = path.join(this.dir, file);
+          if (!fs.existsSync(target)) {
+            fs.copyFileSync(path.join(bundledDir, file), target);
+          }
+        }
+      }
     }
   }
 
@@ -166,6 +184,11 @@ export const fileDb = new FileDatabase();
 
 export const connectDB = async () => {
   const uri = process.env.MONGODB_URI || 'mongodb://localhost:27017/careerconnect';
+  if (process.env.VERCEL && (!process.env.MONGODB_URI || uri.includes('localhost') || uri.includes('127.0.0.1'))) {
+    console.log('⚡ Vercel environment without remote MONGODB_URI: using /tmp JSON data store.');
+    isUsingMockDb = true;
+    return false;
+  }
   try {
     const conn = await mongoose.connect(uri, {
       serverSelectionTimeoutMS: 2000,

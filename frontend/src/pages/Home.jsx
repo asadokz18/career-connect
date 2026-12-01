@@ -19,6 +19,7 @@ import {
   FileCheck
 } from 'lucide-react';
 import JobCard from '../components/JobCard';
+import { apiUrl } from '../utils/api';
 
 const Home = () => {
   const { t, i18n } = useTranslation();
@@ -34,7 +35,7 @@ const Home = () => {
   useEffect(() => {
     const fetchJobs = async () => {
       try {
-        const res = await fetch('/api/jobs');
+        const res = await fetch(apiUrl('/api/jobs'));
         const data = await res.json();
         if (data.success) {
           setRecentJobs(data.jobs.slice(0, 6));

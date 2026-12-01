@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
+import { apiUrl } from '../utils/api';
 import {
   ShieldCheck,
   Users,
@@ -28,9 +29,9 @@ const AdminDashboard = () => {
     try {
       setLoading(true);
       const [statsRes, usersRes, reportsRes] = await Promise.all([
-        fetch('/api/admin/stats', { headers: { Authorization: `Bearer ${token}` } }),
-        fetch('/api/admin/users', { headers: { Authorization: `Bearer ${token}` } }),
-        fetch('/api/admin/reports', { headers: { Authorization: `Bearer ${token}` } })
+        fetch(apiUrl('/api/admin/stats'), { headers: { Authorization: `Bearer ${token}` } }),
+        fetch(apiUrl('/api/admin/users'), { headers: { Authorization: `Bearer ${token}` } }),
+        fetch(apiUrl('/api/admin/reports'), { headers: { Authorization: `Bearer ${token}` } })
       ]);
 
       const [statsData, usersData, reportsData] = await Promise.all([
@@ -57,7 +58,7 @@ const AdminDashboard = () => {
 
   const handleToggleVerify = async (userId) => {
     try {
-      const res = await fetch(`/api/admin/users/${userId}/verify`, {
+      const res = await fetch(apiUrl(`/api/admin/users/${userId}/verify`), {
         method: 'PUT',
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -73,7 +74,7 @@ const AdminDashboard = () => {
   const handleDeleteUser = async (userId) => {
     if (!window.confirm('Are you sure you want to delete this user?')) return;
     try {
-      const res = await fetch(`/api/admin/users/${userId}`, {
+      const res = await fetch(apiUrl(`/api/admin/users/${userId}`), {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -88,7 +89,7 @@ const AdminDashboard = () => {
 
   const handleResolveReport = async (reportId, action) => {
     try {
-      const res = await fetch(`/api/admin/reports/${reportId}`, {
+      const res = await fetch(apiUrl(`/api/admin/reports/${reportId}`), {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

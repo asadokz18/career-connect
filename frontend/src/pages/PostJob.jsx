@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
+import { apiUrl } from '../utils/api';
 import { PlusCircle, Building2, MapPin, Banknote, GraduationCap, Phone, CheckCircle, AlertCircle } from 'lucide-react';
 
 const PostJob = () => {
@@ -80,7 +81,7 @@ const PostJob = () => {
     setLoading(true);
 
     try {
-      const res = await fetch('/api/jobs', {
+      const res = await fetch(apiUrl('/api/jobs'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

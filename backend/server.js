@@ -10,7 +10,7 @@ import authRoutes from './routes/authRoutes.js';
 import jobRoutes from './routes/jobRoutes.js';
 import applicationRoutes from './routes/applicationRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
-import uploadRoutes from './routes/uploadRoutes.js';
+import uploadRoutes, { uploadDir } from './routes/uploadRoutes.js';
 import { seedDatabase } from './data/seedData.js';
 
 dotenv.config();
@@ -21,12 +21,32 @@ const __dirname = path.dirname(__filename);
 const app = express();
 
 // Middlewares
-app.use(cors());
+app.use(cors({
+  origin: true,
+  credentials: true
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Initialize DB & seed once (handles both local server and Vercel serverless cold starts)
+let initPromise = null;
+const ensureInitialized = async (req, res, next) => {
+  try {
+    if (!initPromise) {
+      initPromise = connectDB().then(() => seedDatabase());
+    }
+    await initPromise;
+    next();
+  } catch (err) {
+    initPromise = null;
+    next(err);
+  }
+};
+
+app.use(ensureInitialized);
+
 // Serve static uploaded files (resumes, pictures)
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+app.use('/uploads', express.static(uploadDir));
 
 // API Routes
 app.use('/api/auth', authRoutes);
@@ -45,15 +65,25 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Serve frontend static production build if available
+// Serve frontend static production build locally if available; return API status on Vercel
 const frontendDist = path.join(__dirname, '../frontend/dist');
-if (fs.existsSync(frontendDist)) {
+if (!process.env.VERCEL && fs.existsSync(frontendDist)) {
   app.use(express.static(frontendDist));
   app.get('*', (req, res, next) => {
     if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
       return next();
     }
     res.sendFile(path.join(frontendDist, 'index.html'));
+  });
+} else {
+  app.get('/', (req, res) => {
+    res.json({
+      status: 'online',
+      service: 'CareerConnect Backend API',
+      tagline: 'Jobs for Everyone – ہر کسی کے لیے روزگار',
+      frontendUrl: 'https://careerconnect-kappa.vercel.app/',
+      healthCheck: '/api/health'
+    });
   });
 }
 
@@ -68,10 +98,14 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 5000;
 
-// Start server after initializing DB and seeding
-connectDB().then(async () => {
-  await seedDatabase();
-  app.listen(PORT, () => {
-    console.log(`🚀 CareerConnect Backend Server running on http://localhost:${PORT}`);
+// Start listening only when not running as a Vercel serverless function
+if (!process.env.VERCEL) {
+  initPromise = connectDB().then(async () => {
+    await seedDatabase();
+    app.listen(PORT, () => {
+      console.log(`🚀 CareerConnect Backend Server running on http://localhost:${PORT}`);
+    });
   });
-});
+}
+
+export default app;

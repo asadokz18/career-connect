@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import ApplyModal from '../components/ApplyModal';
 import ReportModal from '../components/ReportModal';
+import { apiUrl } from '../utils/api';
 
 const JobDetail = () => {
   const { id } = useParams();
@@ -35,7 +36,7 @@ const JobDetail = () => {
   useEffect(() => {
     const fetchJob = async () => {
       try {
-        const res = await fetch(`/api/jobs/${id}`);
+        const res = await fetch(apiUrl(`/api/jobs/${id}`));
         const data = await res.json();
         if (data.success) {
           setJob(data.job);

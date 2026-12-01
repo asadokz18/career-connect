@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
+import { apiUrl } from '../utils/api';
 import { X, CheckCircle, Upload, AlertCircle, Phone, User, GraduationCap, MapPin, Briefcase } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
@@ -26,7 +27,7 @@ const ApplyModal = ({ job, onClose, onSuccess }) => {
     formData.append('file', file);
     setUploading(true);
     try {
-      const res = await fetch('/api/upload', {
+      const res = await fetch(apiUrl('/api/upload'), {
         method: 'POST',
         body: formData
       });
@@ -62,7 +63,7 @@ const ApplyModal = ({ job, onClose, onSuccess }) => {
         resumeUrl = await handleFileUpload(resumeFile);
       }
 
-      const res = await fetch('/api/applications', {
+      const res = await fetch(apiUrl('/api/applications'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

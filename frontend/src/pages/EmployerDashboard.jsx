@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
+import { apiUrl } from '../utils/api';
 import {
   Building2,
   Users,
@@ -33,7 +34,7 @@ const EmployerDashboard = () => {
     try {
       setLoading(true);
       // Fetch employer applications
-      const appRes = await fetch('/api/applications/employer', {
+      const appRes = await fetch(apiUrl('/api/applications/employer'), {
         headers: { Authorization: `Bearer ${token}` }
       });
       const appData = await appRes.json();
@@ -42,7 +43,7 @@ const EmployerDashboard = () => {
       }
 
       // Fetch all jobs by this employer
-      const jobsRes = await fetch('/api/jobs');
+      const jobsRes = await fetch(apiUrl('/api/jobs'));
       const jobsData = await jobsRes.json();
       if (jobsData.success) {
         const filtered = jobsData.jobs.filter(j => String(j.employerId) === String(user?._id));
@@ -63,7 +64,7 @@ const EmployerDashboard = () => {
 
   const handleStatusChange = async (appId, newStatus) => {
     try {
-      const res = await fetch(`/api/applications/${appId}/status`, {
+      const res = await fetch(apiUrl(`/api/applications/${appId}/status`), {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -85,7 +86,7 @@ const EmployerDashboard = () => {
       return;
     }
     try {
-      const res = await fetch(`/api/jobs/${jobId}`, {
+      const res = await fetch(apiUrl(`/api/jobs/${jobId}`), {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` }
       });
@@ -311,7 +312,7 @@ const EmployerDashboard = () => {
 
                       {app.resumeUrl && (
                         <a
-                          href={app.resumeUrl}
+                          href={apiUrl(app.resumeUrl)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-xs font-bold text-[#128C56] hover:underline"
