@@ -1,0 +1,34 @@
+# ================================
+# CareerConnect Backend .gitignore
+# ================================
+
+# Node.js dependencies
+node_modules/
+
+# Environment variable files (contains JWT_SECRET & MongoDB URI - keep private)
+.env
+.env.local
+.env.production
+
+# User uploaded resumes and documents
+uploads/*
+!uploads/.gitkeep
+
+# Logs and runtime files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Coverage and test reports
+coverage/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Vercel local deployment metadata
+.vercel
