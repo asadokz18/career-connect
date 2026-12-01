@@ -31,20 +31,26 @@ const Login = () => {
     setError("");
     setLoading(true);
 
-    const cleanedIdentifier = identifier.trim().replace(/[`"']/g, "");
-    const res = await login(cleanedIdentifier, password);
-    setLoading(false);
-
-    if (res.success) {
-      if (res.user.role === "admin") {
-        navigate("/admin/dashboard");
-      } else if (res.user.role === "employer") {
-        navigate("/employer/dashboard");
-      } else {
-        navigate(redirectPath === "/" ? "/seeker/dashboard" : redirectPath);
+    try {
+      const cleanedIdentifier = identifier.trim().replace(/[`"']/g, "");
+      const res = await login(cleanedIdentifier, password);
+      if (!res.success) {
+        setError(res.message || "Login failed");
+        return;
       }
-    } else {
-      setError(res.message || "Login failed");
+
+      if (res.user.role === "admin") {
+        navigate("/admin/dashboard", { replace: true });
+      } else if (res.user.role === "employer") {
+        navigate("/employer/dashboard", { replace: true });
+      } else {
+        navigate(redirectPath === "/" ? "/seeker/dashboard" : redirectPath, { replace: true });
+      }
+    } catch (err) {
+      console.error("Login request failed", err);
+      setError("Unable to sign in right now. Please check your connection and try again.");
+    } finally {
+      setLoading(false);
     }
   };
 
