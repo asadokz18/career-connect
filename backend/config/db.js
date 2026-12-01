@@ -183,17 +183,19 @@ class FileDatabase {
 export const fileDb = new FileDatabase();
 
 export const connectDB = async () => {
-  const uri = process.env.MONGODB_URI || 'mongodb://localhost:27017/careerconnect';
-  if (process.env.VERCEL && (!process.env.MONGODB_URI || uri.includes('localhost') || uri.includes('127.0.0.1'))) {
-    console.log('⚡ Vercel environment without remote MONGODB_URI: using /tmp JSON data store.');
+  const envUri = (process.env.MONGODB_URI || process.env.MONGO_URI || '').trim();
+  const uri = envUri || 'mongodb://localhost:27017/careerconnect';
+
+  if (process.env.VERCEL && (!envUri || uri.includes('localhost') || uri.includes('127.0.0.1'))) {
+    console.log('⚡ Vercel environment without remote MONGODB_URI/MONGO_URI: using /tmp JSON data store.');
     isUsingMockDb = true;
     return false;
   }
   try {
     const conn = await mongoose.connect(uri, {
-      serverSelectionTimeoutMS: 2000,
+      serverSelectionTimeoutMS: 10000,
     });
-    console.log(`✅ MongoDB Connected: ${conn.connection.host}`);
+    console.log(`✅ MongoDB Connected: ${conn.connection.host} (DB: ${conn.connection.name})`);
     isUsingMockDb = false;
     return true;
   } catch (error) {

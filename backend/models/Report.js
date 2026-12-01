@@ -22,7 +22,7 @@ const reportSchema = new mongoose.Schema(
     details: { type: String, default: '' },
     status: {
       type: String,
-      enum: ['pending', 'investigated', 'action_taken', 'dismissed'],
+      enum: ['pending', 'investigated', 'action_taken', 'dismissed', 'resolved'],
       default: 'pending'
     }
   },

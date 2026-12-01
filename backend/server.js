@@ -5,7 +5,7 @@ import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 
-import { connectDB } from './config/db.js';
+import { connectDB, isUsingMockDb } from './config/db.js';
 import authRoutes from './routes/authRoutes.js';
 import jobRoutes from './routes/jobRoutes.js';
 import applicationRoutes from './routes/applicationRoutes.js';
@@ -61,6 +61,7 @@ app.get('/api/health', (req, res) => {
     status: 'online',
     platform: 'CareerConnect Pakistan',
     tagline: 'Jobs for Everyone – ہر کسی کے لیے روزگار',
+    database: isUsingMockDb ? 'json-fallback' : 'mongodb',
     timestamp: new Date().toISOString()
   });
 });
