@@ -153,8 +153,8 @@ export const seedDatabase = async () => {
         requirements: ['Valid driving license (LTV/HTV)', 'Familiarity with twin cities roads', 'Clean record'],
         skills: ['Driving', 'Vehicle Maintenance', 'Route Knowledge'],
         noCvRequired: true,
-        whatsappContact: '03335557788',
-        phoneContact: '03335557788',
+        whatsappContact: '03348761317',
+        phoneContact: '03348761317',
         isVerifiedEmployer: true,
         isFeatured: true
       },
@@ -182,8 +182,8 @@ export const seedDatabase = async () => {
         requirements: ['Active fitness', 'Valid CNIC', 'Good character verification'],
         skills: ['Security', 'Vigilance', 'Gate Protocol'],
         noCvRequired: true,
-        whatsappContact: '03335557788',
-        phoneContact: '03335557788',
+        whatsappContact: '03348761317',
+        phoneContact: '03348761317',
         isVerifiedEmployer: true
       },
       {
@@ -267,8 +267,8 @@ export const seedDatabase = async () => {
         requirements: ['Energetic and active', 'Ready to work in morning shift', 'No education requirement'],
         skills: ['Packing', 'Box Sealing', 'Stacking'],
         noCvRequired: true,
-        whatsappContact: '03335557788',
-        phoneContact: '03335557788',
+        whatsappContact: '03348761317',
+        phoneContact: '03348761317',
         isVerifiedEmployer: true
       },
       {
@@ -295,8 +295,8 @@ export const seedDatabase = async () => {
         requirements: ['Physical strength', 'Punctual attendance'],
         skills: ['Heavy Lifting', 'Warehouse Management'],
         noCvRequired: true,
-        whatsappContact: '03335557788',
-        phoneContact: '03335557788',
+        whatsappContact: '03348761317',
+        phoneContact: '03348761317',
         isVerifiedEmployer: true
       },
       {
@@ -410,8 +410,8 @@ export const seedDatabase = async () => {
         requirements: ['Middle or Matric pass', 'Honest and trustworthy', 'Good mental math skills'],
         skills: ['Sales', 'Customer Dealing', 'Cash Handling'],
         noCvRequired: true,
-        whatsappContact: '03335557788',
-        phoneContact: '03335557788',
+        whatsappContact: '03348761317',
+        phoneContact: '03348761317',
         isVerifiedEmployer: true
       },
       {
@@ -497,8 +497,8 @@ export const seedDatabase = async () => {
         requirements: ['Diploma of Associate Engineering (DAE) or 2 years hands-on experience', 'Safety compliance'],
         skills: ['Wiring', 'Generator Maintenance', 'Circuit Troubleshooting'],
         noCvRequired: true,
-        whatsappContact: '03335557788',
-        phoneContact: '03335557788',
+        whatsappContact: '03348761317',
+        phoneContact: '03348761317',
         isVerifiedEmployer: true
       },
       {
@@ -612,8 +612,8 @@ export const seedDatabase = async () => {
         requirements: ['B.Com / M.Com or CA Inter / ACCA', 'FBR tax filing experience', 'QuickBooks / SAP'],
         skills: ['Accounting', 'QuickBooks', 'Taxation (FBR)', 'Auditing'],
         noCvRequired: false,
-        whatsappContact: '03335557788',
-        phoneContact: '03335557788',
+        whatsappContact: '03348761317',
+        phoneContact: '03348761317',
         isVerifiedEmployer: true
       },
       {
@@ -696,8 +696,8 @@ export const seedDatabase = async () => {
         requirements: ['Degree or proven management record', 'Leadership ability', 'Negotiation skills'],
         skills: ['Project Management', 'Logistics', 'Leadership', 'Fleet Operations'],
         noCvRequired: false,
-        whatsappContact: '03335557788',
-        phoneContact: '03335557788',
+        whatsappContact: '03348761317',
+        phoneContact: '03348761317',
         isVerifiedEmployer: true
       },
       {
@@ -724,8 +724,8 @@ export const seedDatabase = async () => {
         requirements: ['Valid driving license', 'Knowledge of District Orakzai mountain roads', 'Punctual and honest'],
         skills: ['Driving', 'Vehicle Maintenance', 'Local Routes'],
         noCvRequired: true,
-        whatsappContact: '03335557788',
-        phoneContact: '03335557788',
+        whatsappContact: '03348761317',
+        phoneContact: '03348761317',
         isVerifiedEmployer: true,
         isFeatured: true
       },
