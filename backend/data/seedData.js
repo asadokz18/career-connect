@@ -210,8 +210,8 @@ export const seedDatabase = async () => {
         requirements: ['Own motorcycle', 'Valid learner or driving license', 'Android smartphone for maps'],
         skills: ['Riding', 'Navigation', 'Polite Communication'],
         noCvRequired: true,
-        whatsappContact: '03214455667',
-        phoneContact: '03214455667',
+        whatsappContact: '03348761317',
+        phoneContact: '03348761317',
         isVerifiedEmployer: true,
         isFeatured: true
       },
@@ -239,8 +239,8 @@ export const seedDatabase = async () => {
         requirements: ['Experience in Pakistani cuisines', 'Hygiene consciousness', 'Ability to handle dinner rush'],
         skills: ['Cooking', 'BBQ', 'Tandoor', 'Kitchen Hygiene'],
         noCvRequired: true,
-        whatsappContact: '03214455667',
-        phoneContact: '03214455667',
+        whatsappContact: '03348761317',
+        phoneContact: '03348761317',
         isVerifiedEmployer: true
       },
       {
