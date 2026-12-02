@@ -36,6 +36,19 @@ const JobsList = () => {
   const [loading, setLoading] = useState(true);
   const [showMobileFilters, setShowMobileFilters] = useState(false);
 
+  // Keep the filters in sync when a category link changes the query string
+  // while the user is already on the jobs page.
+  useEffect(() => {
+    setSearch(searchParams.get('search') || '');
+    setCity(searchParams.get('city') || 'All');
+    setProvince(searchParams.get('province') || 'All');
+    setCategoryGroup(searchParams.get('categoryGroup') || 'All');
+    setEducationLevel(searchParams.get('education') || searchParams.get('educationLevel') || 'All');
+    setJobType(searchParams.get('jobType') || 'All');
+    setNoCvRequired(searchParams.get('noCvRequired') === 'true');
+    setSort(searchParams.get('sort') || 'newest');
+  }, [searchParams]);
+
   // Sync and fetch jobs
   const fetchJobs = async () => {
     setLoading(true);

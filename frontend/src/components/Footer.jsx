@@ -1,11 +1,15 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ShieldCheck, Heart, Phone, Mail, MapPin } from 'lucide-react';
 
 const Footer = () => {
   const { t, i18n } = useTranslation();
   const isUrdu = i18n.language === 'ur';
+  const location = useLocation();
+  const isJobsWithoutDegreeActive =
+    location.pathname === '/jobs' &&
+    new URLSearchParams(location.search).get('education') === 'No Formal Education Required';
 
   return (
     <footer className="bg-[#0B2341] text-slate-300 border-t border-slate-800 pt-16 pb-12 mt-20">
@@ -57,7 +61,10 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/jobs?education=No+Formal+Education+Required" className="text-emerald-300 hover:underline font-medium">
+                <Link
+                  to="/jobs?education=No+Formal+Education+Required"
+                  className={`${isJobsWithoutDegreeActive ? 'text-emerald-300' : 'text-slate-300 hover:text-emerald-400'} hover:underline font-medium transition-colors`}
+                >
                   {isUrdu ? 'بغیر ڈگری کے نوکریاں' : 'Jobs Without Degree'}
                 </Link>
               </li>
