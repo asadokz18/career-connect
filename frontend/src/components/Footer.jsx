@@ -47,12 +47,12 @@ const Footer = () => {
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link to="/" className="hover:text-emerald-400 transition-colors">
+                <Link to="/" className="hover:text-emerald-400 hover:underline underline-offset-4 transition-colors">
                   {t('nav.home')}
                 </Link>
               </li>
               <li>
-                <Link to="/jobs" className="hover:text-emerald-400 transition-colors">
+                <Link to="/jobs" className="hover:text-emerald-400 hover:underline underline-offset-4 transition-colors">
                   {t('nav.findJobs')}
                 </Link>
               </li>
@@ -62,17 +62,17 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/categories" className="hover:text-emerald-400 transition-colors">
+                <Link to="/categories" className="hover:text-emerald-400 hover:underline underline-offset-4 transition-colors">
                   {t('nav.categories')}
                 </Link>
               </li>
               <li>
-                <Link to="/how-it-works" className="hover:text-emerald-400 transition-colors">
+                <Link to="/how-it-works" className="hover:text-emerald-400 hover:underline underline-offset-4 transition-colors">
                   {t('nav.howItWorks')}
                 </Link>
               </li>
               <li>
-                <Link to="/post-job" className="hover:text-emerald-400 transition-colors">
+                <Link to="/post-job" className="hover:text-emerald-400 hover:underline underline-offset-4 transition-colors">
                   {t('nav.postJob')}
                 </Link>
               </li>
@@ -86,22 +86,22 @@ const Footer = () => {
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link to="/jobs?categoryGroup=No+Education" className="hover:text-emerald-400 transition-colors">
+                <Link to="/jobs?categoryGroup=No+Education" className="hover:text-emerald-400 hover:underline underline-offset-4 transition-colors">
                   {t('categories.groupNoEdu')}
                 </Link>
               </li>
               <li>
-                <Link to="/jobs?categoryGroup=Matric+%26+Middle" className="hover:text-emerald-400 transition-colors">
+                <Link to="/jobs?categoryGroup=Matric+%26+Middle" className="hover:text-emerald-400 hover:underline underline-offset-4 transition-colors">
                   {t('categories.groupMiddle')}
                 </Link>
               </li>
               <li>
-                <Link to="/jobs?categoryGroup=Intermediate+%26+Diploma" className="hover:text-emerald-400 transition-colors">
+                <Link to="/jobs?categoryGroup=Intermediate+%26+Diploma" className="hover:text-emerald-400 hover:underline underline-offset-4 transition-colors">
                   {t('categories.groupDiploma')}
                 </Link>
               </li>
               <li>
-                <Link to="/jobs?categoryGroup=Graduate+%26+Professional" className="hover:text-emerald-400 transition-colors">
+                <Link to="/jobs?categoryGroup=Graduate+%26+Professional" className="hover:text-emerald-400 hover:underline underline-offset-4 transition-colors">
                   {t('categories.groupGraduate')}
                 </Link>
               </li>
@@ -118,7 +118,7 @@ const Footer = () => {
                 <Link
                   key={city}
                   to={`/jobs?city=${city}`}
-                  className="px-2.5 py-1 bg-white/5 hover:bg-emerald-600/30 rounded-lg border border-white/10 transition-colors"
+                  className="px-2.5 py-1 bg-white/5 hover:bg-emerald-600/30 hover:border-emerald-400/50 rounded-lg border border-white/10 transition-colors cursor-pointer"
                 >
                   {city}
                 </Link>
@@ -126,7 +126,13 @@ const Footer = () => {
             </div>
             <div className="pt-2 text-xs text-slate-400 flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-              <span>Federal, Punjab, Sindh, KPK, Balochistan & GB</span>
+              <Link
+                to="/jobs"
+                className="hover:text-emerald-300 hover:underline underline-offset-4 transition-colors"
+                aria-label="Browse jobs across Pakistan"
+              >
+                Federal, Punjab, Sindh, KPK, Balochistan &amp; GB
+              </Link>
             </div>
           </div>
         </div>
