@@ -29,8 +29,8 @@ export const seedDatabase = async () => {
     });
 
     const employer1 = await UserModel.create({
-      name: 'Haji Muhammad Tariq',
-      phone: '03335557788',
+      name: 'Muhammad Tariq',
+      phone: '03081999660',
       email: 'employer@alnoorlogistics.pk',
       password: defaultPassword,
       role: 'employer',
@@ -39,13 +39,13 @@ export const seedDatabase = async () => {
       companyDescription: 'Leading supply chain and warehouse distribution services in Punjab and KPK.',
       companyWebsite: 'https://alnoorlogistics.pk',
       companyAddress: 'I-9 Industrial Area, Islamabad / Rawalpindi',
-      whatsappNumber: '03335557788',
+      whatsappNumber: '03081999660',
       isVerified: true
     });
 
     const employer2 = await UserModel.create({
-      name: 'Zubair Khan',
-      phone: '03451122334',
+      name: 'Muhammad Jalil',
+      phone: '03348296093',
       email: 'hr@khantechsolutions.com',
       password: defaultPassword,
       role: 'employer',
@@ -53,28 +53,28 @@ export const seedDatabase = async () => {
       companyName: 'Khan Tech & Digital Services',
       companyDescription: 'Software house and digital agency empowering modern businesses.',
       companyAddress: 'Blue Area, Islamabad',
-      whatsappNumber: '03451122334',
+      whatsappNumber: '03348296093',
       isVerified: true
     });
 
     const employer3 = await UserModel.create({
-      name: 'Malik Shakeel',
-      phone: '03214455667',
-      email: 'contact@lahoredining.com',
+      name: 'Irfan Ullah',
+      phone: '03328304687',
+      email: 'irfan@lahoredining.com',
       password: defaultPassword,
       role: 'employer',
       city: 'Lahore',
       companyName: 'Shahi Dawat Restaurant & Catering',
       companyDescription: 'Authentic Pakistani cuisine and event catering chain.',
       companyAddress: 'Gulberg III, Lahore',
-      whatsappNumber: '03214455667',
+      whatsappNumber: '03328304687',
       isVerified: true
     });
 
     const jobseeker1 = await UserModel.create({
-      name: 'Muhammad Asad',
-      phone: '03001234567',
-      email: 'asad@example.com',
+      name: 'Muhammad Mustafa',
+      phone: '03329780825',
+      email: 'mustafa@example.com',
       password: defaultPassword,
       role: 'jobseeker',
       city: 'Rawalpindi',
@@ -85,8 +85,8 @@ export const seedDatabase = async () => {
     });
 
     const jobseeker2 = await UserModel.create({
-      name: 'Gulzar Ahmed',
-      phone: '03129876543',
+      name: 'Rizwan Ullah',
+      phone: '03367497462',
       email: '',
       password: defaultPassword,
       role: 'jobseeker',
@@ -124,8 +124,8 @@ export const seedDatabase = async () => {
         requirements: ['Punctual & trustworthy', 'Polite manner', 'No degree required', 'Lunch provided by office'],
         skills: ['Cleaning', 'Tea making', 'Office errand support'],
         noCvRequired: true,
-        whatsappContact: '03451122334',
-        phoneContact: '03451122334',
+        whatsappContact: '03348761317',
+        phoneContact: '03348761317',
         isVerifiedEmployer: true,
         isFeatured: true
       },
