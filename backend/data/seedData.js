@@ -323,8 +323,8 @@ export const seedDatabase = async () => {
         requirements: ['Neat and tidy appearance', 'Polite Urdu/Pashto/Balochi conversation'],
         skills: ['Customer Service', 'Food Serving', 'Table Management'],
         noCvRequired: true,
-        whatsappContact: '03214455667',
-        phoneContact: '03214455667',
+        whatsappContact: '03348761317',
+        phoneContact: '03348761317',
         isVerifiedEmployer: true
       },
 
@@ -353,8 +353,8 @@ export const seedDatabase = async () => {
         requirements: ['Matric or Middle pass', 'Basic MS Word / Excel know-how', 'Accurate typing'],
         skills: ['Typing', 'MS Excel', 'Data Entry', 'Inpage'],
         noCvRequired: true,
-        whatsappContact: '03451122334',
-        phoneContact: '03451122334',
+        whatsappContact: '03348761317',
+        phoneContact: '03348761317',
         isVerifiedEmployer: true,
         isFeatured: true
       },
@@ -382,8 +382,8 @@ export const seedDatabase = async () => {
         requirements: ['Matric qualification', 'Confident telephone manners', 'Basic computer literacy'],
         skills: ['Call Handling', 'Front Desk', 'Guest Welcoming'],
         noCvRequired: true,
-        whatsappContact: '03451122334',
-        phoneContact: '03451122334',
+        whatsappContact: '03348761317',
+        phoneContact: '03348761317',
         isVerifiedEmployer: true
       },
       {
@@ -438,8 +438,8 @@ export const seedDatabase = async () => {
         requirements: ['Clear Urdu speaking voice', 'Matric or Inter', 'Patience with customers'],
         skills: ['Urdu Communication', 'Customer Care', 'Listening Skills'],
         noCvRequired: true,
-        whatsappContact: '03451122334',
-        phoneContact: '03451122334',
+        whatsappContact: '03348761317',
+        phoneContact: '03348761317',
         isVerifiedEmployer: true
       },
 
@@ -468,8 +468,8 @@ export const seedDatabase = async () => {
         requirements: ['Basic HTML, CSS, JavaScript, React', 'Portfolio or GitHub projects', 'Eager to learn'],
         skills: ['React.js', 'JavaScript', 'CSS', 'Git'],
         noCvRequired: false,
-        whatsappContact: '03451122334',
-        phoneContact: '03451122334',
+        whatsappContact: '03348761317',
+        phoneContact: '03348761317',
         isVerifiedEmployer: true,
         isFeatured: true
       },
@@ -525,8 +525,8 @@ export const seedDatabase = async () => {
         requirements: ['Adobe Photoshop / Illustrator or Canva', 'Creative visual taste', 'Sample work portfolio'],
         skills: ['Photoshop', 'Illustrator', 'Canva', 'Social Media Design'],
         noCvRequired: false,
-        whatsappContact: '03451122334',
-        phoneContact: '03451122334',
+        whatsappContact: '03348761317',
+        phoneContact: '03348761317',
         isVerifiedEmployer: true
       },
       {
@@ -553,8 +553,8 @@ export const seedDatabase = async () => {
         requirements: ['Diploma or certificate in IT/hardware', 'Hardware diagnosis ability'],
         skills: ['LAN/WiFi', 'PC Assembly', 'CCTV', 'Windows Setup'],
         noCvRequired: true,
-        whatsappContact: '03451122334',
-        phoneContact: '03451122334',
+        whatsappContact: '03348761317',
+        phoneContact: '03348761317',
         isVerifiedEmployer: true
       },
 
@@ -583,8 +583,8 @@ export const seedDatabase = async () => {
         requirements: ['Degree in CS/IT or equivalent demonstrated coding excellence', 'MERN stack proficiency', 'Clean REST API architecture'],
         skills: ['React.js', 'Node.js', 'MongoDB', 'REST APIs', 'Git'],
         noCvRequired: false,
-        whatsappContact: '03451122334',
-        phoneContact: '03451122334',
+        whatsappContact: '03348761317',
+        phoneContact: '03348761317',
         isVerifiedEmployer: true,
         isFeatured: true
       },
@@ -640,8 +640,8 @@ export const seedDatabase = async () => {
         requirements: ['B.Sc / B.Ed or equivalent', 'Command on Matric syllabus', 'Good communication'],
         skills: ['Teaching', 'Mathematics', 'Physics/Chemistry', 'Mentoring'],
         noCvRequired: false,
-        whatsappContact: '03451122334',
-        phoneContact: '03451122334',
+        whatsappContact: '03348761317',
+        phoneContact: '03348761317',
         isVerifiedEmployer: true
       },
       {
@@ -668,8 +668,8 @@ export const seedDatabase = async () => {
         requirements: ['BBA/MBA in HR or proven experience', 'Interpersonal confidence'],
         skills: ['Recruitment', 'HR Policies', 'Interviews', 'Communication'],
         noCvRequired: false,
-        whatsappContact: '03451122334',
-        phoneContact: '03451122334',
+        whatsappContact: '03348761317',
+        phoneContact: '03348761317',
         isVerifiedEmployer: true
       },
       {
@@ -753,8 +753,8 @@ export const seedDatabase = async () => {
         requirements: ['Solar wiring and inverter troubleshooting', 'Safety equipment compliance'],
         skills: ['Solar PV', 'Wiring', 'Inverters', 'Troubleshooting'],
         noCvRequired: true,
-        whatsappContact: '03451122334',
-        phoneContact: '03451122334',
+        whatsappContact: '03348761317',
+        phoneContact: '03348761317',
         isVerifiedEmployer: true
       }
     ];
