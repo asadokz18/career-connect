@@ -10,7 +10,7 @@ import authRoutes from './routes/authRoutes.js';
 import jobRoutes from './routes/jobRoutes.js';
 import applicationRoutes from './routes/applicationRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
-import uploadRoutes, { uploadDir } from './routes/uploadRoutes.js';
+import uploadRoutes from './routes/uploadRoutes.js';
 import { seedDatabase } from './data/seedData.js';
 
 dotenv.config();
@@ -20,9 +20,20 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 
+const allowedOrigins = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 // Middlewares
 app.use(cors({
-  origin: true,
+  origin(origin, callback) {
+    // Allow non-browser requests and keep development usable when no list is configured.
+    if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    callback(new Error('Origin is not allowed by CORS'));
+  },
   credentials: true
 }));
 app.use(express.json());
@@ -44,9 +55,6 @@ const ensureInitialized = async (req, res, next) => {
 };
 
 app.use(ensureInitialized);
-
-// Serve static uploaded files (resumes, pictures)
-app.use('/uploads', express.static(uploadDir));
 
 // API Routes
 app.use('/api/auth', authRoutes);
